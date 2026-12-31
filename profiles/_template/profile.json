@@ -1,0 +1,83 @@
+{
+  "id": "example",
+  "name": "Example App Demo",
+  "apps": {
+    "web": {
+      "label": "Web App",
+      "url": "http://localhost:3000",
+      "navSelectors": [
+        "nav a"
+      ],
+      "navGroupSelectors": []
+    },
+    "admin": {
+      "label": "Admin Panel",
+      "url": "http://localhost:3001",
+      "navSelectors": [
+        "aside a"
+      ],
+      "navGroupSelectors": []
+    }
+  },
+  "selectors": {},
+  "steps": [
+    {
+      "app": "web",
+      "page": "Dashboard",
+      "title": "Highlight welcome banner",
+      "path": "/dashboard",
+      "say": "Introduce the main dashboard metrics and navigation.",
+      "act": [
+        {
+          "do": "wait",
+          "t": "main",
+          "timeout": 10000
+        },
+        {
+          "do": "hl",
+          "t": "h1",
+          "label": "Dashboard overview"
+        },
+        {
+          "do": "sleep",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "app": "admin",
+      "page": "Admin Settings",
+      "title": "Open settings overview",
+      "path": "/settings",
+      "say": "Switch to the admin panel and show where settings are managed.",
+      "act": [
+        {
+          "do": "wait",
+          "t": "main",
+          "timeout": 10000
+        },
+        {
+          "do": "hl",
+          "t": "h1",
+          "label": "Admin settings"
+        }
+      ]
+    }
+  ],
+  "prep": [
+    "Start the local apps at http://localhost:3000 and http://localhost:3001.",
+    "Open the extension options to verify app URLs and click Reset before starting."
+  ],
+  "guide": {
+    "Dashboard": {
+      "intro": "High-level overview of the application workspace.",
+      "points": [
+        "Call out the key metrics shown at the top of the page.",
+        "Explain how users navigate between sections."
+      ],
+      "warn": [
+        "Optional reminder of anything to avoid clicking during the live demo."
+      ]
+    }
+  }
+}

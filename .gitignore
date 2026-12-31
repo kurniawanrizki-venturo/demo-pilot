@@ -1,0 +1,12 @@
+/chrome/
+/profiles/*
+!/profiles/_template/
+!/profiles/README.md
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+.DS_Store
+node_modules/
